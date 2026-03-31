@@ -64,11 +64,11 @@ DATABASES = {
     }
 }
 
-# Override with PostgreSQL if DATABASE_URL is set
+# Override with PostgreSQL only if DATABASE_URL is explicitly set
 import dj_database_url
-db_from_env = dj_database_url.config(conn_max_age=500)
-if db_from_env:
-    DATABASES['default'] = db_from_env
+_db_url = os.getenv('DATABASE_URL')
+if _db_url:
+    DATABASES['default'] = dj_database_url.config(conn_max_age=500, default=_db_url)
 
 AUTH_USER_MODEL = 'any_solution_api.User'
 
